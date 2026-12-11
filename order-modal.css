@@ -1,0 +1,438 @@
+/* =========================================================
+   ORDER MODAL — повноекранний діалог "Заказать услугу"
+   Підключається на всіх сторінках. Розмітку створює js/order-modal.js.
+   Усі класи з префіксом .order-modal / .om-, щоб не конфліктувати
+   зі стилями сторінок.
+   ========================================================= */
+
+.order-modal{
+  --om-teal: #068DAA;
+  --om-teal-dark: #05768E;
+  --om-teal-soft: #9AD2DE;
+  --om-bg: #F3FBFD;
+  --om-field-bg: #E5F3F6;
+  --om-border: #DDEFF3;
+  --om-text: #1F2937;
+  --om-muted: #8A9799;
+  --om-title: #A6D5DF;
+  --om-radius: 2px;
+
+  /* на весь екран */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--om-bg);
+  color: var(--om-text);
+  font-family: 'Open Sans', Arial, sans-serif;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.order-modal:not([open]){ display: none; }
+
+.order-modal[open]{
+  animation: om-fade-in 0.3s ease;
+}
+
+.order-modal::backdrop{
+  background: var(--om-bg);
+}
+
+@keyframes om-fade-in{
+  from{ opacity: 0; transform: translateY(12px); }
+  to{ opacity: 1; transform: none; }
+}
+
+/* поки діалог відкритий, сторінка під ним не скролиться */
+html.om-lock,
+html.om-lock body{
+  overflow: hidden;
+}
+
+/* ---------- кнопка закриття ---------- */
+.order-modal__close{
+  position: fixed;
+  top: clamp(14px, 2.5vw, 32px);
+  right: clamp(14px, 2.5vw, 40px);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--om-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--om-teal);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.order-modal__close:hover{
+  background: var(--om-teal);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.order-modal__close:focus-visible,
+.order-modal__submit:focus-visible{
+  outline: 2px solid var(--om-teal-soft);
+  outline-offset: 3px;
+}
+
+.order-modal__close svg{
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- контейнер ---------- */
+.order-modal__inner{
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(70px, 8vh, 100px) clamp(16px, 4vw, 40px) clamp(40px, 6vh, 60px);
+}
+
+.order-modal__form,
+.order-modal__success{
+  width: 100%;
+  max-width: 880px;
+}
+
+/* ---------- заголовок ---------- */
+.order-modal__title{
+  margin: 0 0 clamp(32px, 5vh, 60px);
+  font-family: 'Roboto Slab', Georgia, serif;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--om-title);
+}
+
+/* ---------- вибір послуг ---------- */
+.order-modal__services{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 0 0 clamp(40px, 6vh, 64px);
+  padding: 0;
+  border: none;
+}
+
+.om-service{
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 0 18px;
+  border: 1px solid var(--om-border);
+  border-radius: var(--om-radius);
+  background: var(--om-bg);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.om-service:hover{
+  border-color: var(--om-teal-soft);
+  background: #fff;
+}
+
+/* справжній чекбокс прихований, але доступний з клавіатури */
+.om-service input{
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.om-service__box{
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 1px solid var(--om-teal-soft);
+  border-radius: 2px;
+  background: #C8E5EB;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* галочка */
+.om-service__box::after{
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s ease;
+}
+
+.om-service input:checked + .om-service__box{
+  background: var(--om-teal);
+  border-color: var(--om-teal);
+}
+
+.om-service input:checked + .om-service__box::after{
+  transform: rotate(45deg) scale(1);
+}
+
+.om-service input:focus-visible + .om-service__box{
+  outline: 2px solid var(--om-teal-soft);
+  outline-offset: 2px;
+}
+
+.om-service__text{
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  color: var(--om-text);
+}
+
+.om-service__icon{
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ---------- поля ---------- */
+.order-modal__fields{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 5vh, 52px) clamp(12px, 1.6vw, 20px);
+}
+
+.om-field{
+  position: relative;
+  display: block;
+}
+
+.om-field--full{
+  grid-column: 1 / -1;
+}
+
+/* підпис з'являється над полем, коли воно у фокусі або заповнене */
+.om-field__label{
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  font-size: 13px;
+  color: var(--om-muted);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.om-field:focus-within .om-field__label,
+.om-field.is-filled .om-field__label{
+  opacity: 1;
+  transform: none;
+}
+
+.om-field__control{
+  display: block;
+  width: 100%;
+  height: 58px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--om-radius);
+  background: var(--om-field-bg);
+  color: var(--om-text);
+  font-family: inherit;
+  font-size: 16px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.om-field__control::placeholder{
+  color: #A7B3B6;
+  opacity: 1;
+}
+
+.om-field__control:focus{
+  outline: none;
+  background: var(--om-bg);
+  border-color: var(--om-teal-soft);
+}
+
+textarea.om-field__control{
+  height: 108px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  resize: vertical;
+}
+
+/* select: своя стрілка */
+select.om-field__control{
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23068DAA' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+select.om-field__control:invalid{
+  color: #A7B3B6;
+}
+
+select.om-field__control option{
+  color: var(--om-text);
+}
+
+/* помилка */
+.om-field.has-error .om-field__control{
+  border-color: #E57373;
+  background: #FDF3F3;
+}
+
+.order-modal__error{
+  margin: 20px 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: #D9534F;
+}
+
+/* ---------- кнопка відправки ---------- */
+.order-modal__submit{
+  display: block;
+  width: min(400px, 100%);
+  height: 56px;
+  margin: clamp(36px, 6vh, 56px) auto 0;
+  border: none;
+  border-radius: var(--om-radius);
+  background: var(--om-teal);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.order-modal__submit:hover{
+  background: var(--om-teal-dark);
+}
+
+.order-modal__submit:disabled{
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ---------- успіх ---------- */
+.order-modal__success{
+  text-align: center;
+}
+
+.order-modal__success-icon{
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--om-teal);
+  color: #fff;
+  font-size: 34px;
+}
+
+.order-modal__success h2{
+  margin: 0 0 12px;
+  font-family: 'Roboto Slab', Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  color: var(--om-text);
+}
+
+.order-modal__success p{
+  margin: 0;
+  font-size: 16px;
+  color: var(--om-muted);
+}
+
+.order-modal__success .order-modal__submit{
+  width: min(260px, 100%);
+}
+
+[hidden]{ display: none !important; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px){
+  .order-modal__services{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-modal__fields{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px){
+  .order-modal__inner{
+    align-items: flex-start;
+  }
+
+  .order-modal__title{
+    text-align: left;
+    padding-right: 48px;
+  }
+
+  .om-service{
+    min-height: 52px;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .om-service__text{
+    font-size: 14px;
+  }
+
+  .order-modal__fields{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .om-field__control{
+    height: 52px;
+  }
+
+  .order-modal__submit{
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px){
+  .order-modal__services{
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .order-modal[open]{ animation: none; }
+}

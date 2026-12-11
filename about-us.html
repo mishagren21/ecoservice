@@ -7,20 +7,18 @@
   <link rel="stylesheet" href="about-us.css">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <title>about-us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./order-modal.css">
+  <link rel="stylesheet" href="./mobile-menu.css">
 </head>
 
 <body>
  
   <header>
       <div class="logo">
-        <img src="./img/Frame 139.png">
+        <img src="./img/Frame%20139.png">
         <a href="./index.html"></a>
       </div>
- <button class="burger" id="burgerBtn" aria-label="Меню">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
       <nav class="nav">
         <a href="./about-us.html">О нас</a>
         <a href="./services.html">Услуги</a>
@@ -29,108 +27,14 @@
 
         <div class="header-right">
           <a href="tel:+74957556983" class="phone">+7495 755 69 83</a>
-          <button class="btn primary-btn">Заказать Услугу</button>
-          <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="modal" id="modal">
-
-
-              <div class="modal-header">
-                <div>
-                  <h2 id="modalTitle">Виберіть послугу і опишіть проблему</h2>
-                  <p>Ми зв'яжемося з вами протягом 30 хвилин</p>
-                </div>
-                <button class="close-btn" id="closeBtn" aria-label="Закрити">&times;</button>
-              </div>
-
-
-              <div id="formSection">
-                <div class="modal-body">
-
-
-                  <div class="services-label">Послуга</div>
-                  <div class="services-grid">
-                    <label class="service-item">
-                      <input type="checkbox" name="service" value="Дезінфекція">
-                      <span class="check-box"></span>
-                      <span>Дезінфекція</span>
-                    </label>
-                    <label class="service-item">
-                      <input type="checkbox" name="service" value="Дератизація">
-                      <span class="check-box"></span>
-                      <span>Дератизація</span>
-                    </label>
-                    <label class="service-item">
-                      <input type="checkbox" name="service" value="Дезінсекція">
-                      <span class="check-box"></span>
-                      <span>Дезінсекція</span>
-                    </label>
-                    <label class="service-item">
-                      <input type="checkbox" name="service" value="Інші послуги">
-                      <span class="check-box"></span>
-                      <span>Інші послуги</span>
-                    </label>
-                  </div>
-
-
-                  <div class="fields-row">
-                    <div class="field-group">
-                      <label>Ім'я</label>
-                      <input type="text" id="firstName" placeholder="Ім'я">
-                    </div>
-                    <div class="field-group">
-                      <label>Прізвище</label>
-                      <input type="text" id="lastName" placeholder="Прізвище">
-                    </div>
-                    <div class="field-group">
-                      <label>Email</label>
-                      <input type="email" id="email" placeholder="Email">
-                    </div>
-                  </div>
-
-
-                  <div class="fields-row-2">
-                    <div class="field-group">
-                      <label>Телефон</label>
-                      <input type="tel" id="phone" placeholder="+380 XX XXX XX XX">
-                    </div>
-                    <div class="field-group">
-                      <label>Тип приміщення</label>
-                      <input type="text" id="roomType" placeholder="Квартира / Офіс...">
-                    </div>
-                    <div class="field-group">
-                      <label>Площа (м²)</label>
-                      <input type="number" id="area" placeholder="м²" min="1">
-                    </div>
-                  </div>
-
-
-                  <div class="textarea-group field-group">
-                    <label>Опис проблеми</label>
-                    <textarea id="description" placeholder="Опишіть вашу проблему детально..."></textarea>
-                  </div>
-
-                </div>
-
-                <div class="modal-footer">
-                  <button class="submit-btn" id="submitBtn">Відправити Заявку</button>
-                </div>
-              </div>
-
-
-              <div class="success-state" id="successState">
-                <div class="success-icon">✓</div>
-                <h3>Заявку прийнято!</h3>
-                <p>Дякуємо! Наш менеджер зв'яжеться з вами найближчим часом.</p>
-              </div>
-
-            </div>
-          </div>
+          <button data-order class="btn primary-btn">Заказать Услугу</button>
         </div>
       </nav>
     </header>
 
   <div class="section-about-us">
-  <img src="./img/icon-bg.png" class="bg-decor" alt="" aria-hidden="true">
+  <!-- TODO: файлу img/icon-bg.png немає в папці img — поверни рядок, коли додаси картинку:
+  <img src="./img/icon-bg.png" class="bg-decor" alt="" aria-hidden="true"> -->
   <div class="text-container">
     <h1><span>О</span> Нас </h1>
     <p>Компания Continental Ecoservice уже более 5-ти лет успешно предоставляет услуги по уничтожению всех видов
@@ -179,7 +83,7 @@
       </div>
       <div class="company-item">
         <img src="./img/uruk.png">
-      </div>
+      </div> 
     </div>
   </div>
    <div class="our-contacts">
@@ -208,13 +112,15 @@
         <p>+7 (495) 227-56-56<br>
           ecoservice@gmail.com</p>
       </div>
-      <button class="btn primary-btn open-dialog">заказать услугу</button>
+      <button data-order class="btn primary-btn open-dialog">заказать услугу</button>
     </div>
   </div>
   <div class="footer-bottom">
   <p>© Continental Ecoservice, 2020</p>
 </div>
-<script src="./js/main-evenrs.js"></script>
+<script type="module" src="./js/main-evenrs.js"></script>
+  <script type="module" src="./js/order-modal.js"></script>
+  <script type="module" src="./js/mobile-menu.js"></script>
 </body>
 
 </html>

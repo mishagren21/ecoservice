@@ -1,0 +1,359 @@
+/* =========================================================
+   MOBILE MENU — бургер-меню і шторка "Связаться"
+   Розмітку створює js/mobile-menu.js. Бургер з'являється
+   не на фіксованому брейкпоінті, а тоді, коли посилання
+   в хедері фізично перестають вміщатися (JS додає .is-collapsed).
+   ========================================================= */
+
+:root{
+  --mm-teal: #068DAA;
+  --mm-teal-dark: #05768E;
+  --mm-teal-soft: #CDE9EF;
+  --mm-teal-soft-hover: #B9E0E8;
+  --mm-bg: #FDFDFD;
+  --mm-text: #1F2937;
+  --mm-border: #E4EEF1;
+}
+
+/* поки JS міряє ширину, елементи хедера не переносяться */
+.mm-header{
+  flex-wrap: nowrap !important;
+}
+
+.mm-header .nav,
+.mm-header .header-right{
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* мінімальний відступ між логотипом і посиланнями —
+   якщо його не набирається, вмикається бургер */
+.mm-header .nav{
+  margin-left: 40px;
+}
+
+/* ---------- компактний хедер ---------- */
+.mm-actions{
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.mm-header.is-collapsed .nav{
+  display: none !important;
+}
+
+.mm-header.is-collapsed .mm-actions{
+  display: flex;
+}
+
+.mm-header.is-collapsed .logo{
+  min-width: 0;
+}
+
+.mm-header.is-collapsed .logo img{
+  max-width: min(170px, 42vw);
+  height: auto;
+}
+
+.mm-contact-btn{
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 2px;
+  background: var(--mm-teal);
+  color: #fff;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mm-contact-btn:hover{
+  background: var(--mm-teal-dark);
+}
+
+.mm-burger{
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: var(--mm-teal-soft);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mm-burger:hover{
+  background: var(--mm-teal-soft-hover);
+}
+
+.mm-burger span{
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--mm-teal);
+}
+
+.mm-burger:focus-visible,
+.mm-contact-btn:focus-visible,
+.mm-close:focus-visible,
+.mm-btn:focus-visible,
+.mm-menu__links a:focus-visible{
+  outline: 2px solid var(--mm-teal);
+  outline-offset: 3px;
+}
+
+/* дуже вузькі екрани: кнопка "Связаться" зменшується */
+@media (max-width: 360px){
+  .mm-contact-btn{
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- повноекранне меню ---------- */
+.mm-menu{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--mm-bg);
+  color: var(--mm-text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mm-menu:not([open]){ display: none; }
+
+.mm-menu[open]{
+  display: flex;
+  flex-direction: column;
+  animation: mm-fade 0.3s ease;
+}
+
+.mm-menu::backdrop{ background: var(--mm-bg); }
+
+@keyframes mm-fade{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+.mm-close{
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--mm-teal);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--mm-teal);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.mm-close:hover{
+  background: var(--mm-teal);
+  color: #fff;
+}
+
+.mm-close svg{
+  width: 18px;
+  height: 18px;
+}
+
+.mm-menu__links{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 20px 30px;
+}
+
+.mm-menu__links a{
+  display: block;
+  padding: 8px 12px;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: clamp(26px, 8vw, 34px);
+  font-weight: 400;
+  color: var(--mm-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.mm-menu__links a:hover,
+.mm-menu__links a[aria-current="page"]{
+  color: var(--mm-teal);
+}
+
+/* коротка бірюзова риска між посиланнями */
+.mm-menu__links a + a::before{
+  content: "";
+  display: block;
+  width: 20px;
+  height: 1px;
+  margin: 0 auto clamp(26px, 6vh, 46px);
+  background: var(--mm-teal-soft-hover);
+}
+
+.mm-menu__links a + a{
+  margin-top: clamp(26px, 6vh, 46px);
+}
+
+.mm-menu__buttons{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 20px 30px;
+}
+
+/* ---------- кнопки меню і шторки ---------- */
+.mm-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 2px;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 17px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mm-btn--primary{
+  background: var(--mm-teal);
+  color: #fff;
+  font-weight: 600;
+}
+
+.mm-btn--primary:hover{ background: var(--mm-teal-dark); }
+
+.mm-btn--soft{
+  background: var(--mm-teal-soft);
+  color: var(--mm-teal);
+}
+
+.mm-btn--soft:hover{ background: var(--mm-teal-soft-hover); }
+
+.mm-btn svg,
+.mm-btn img{
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* PNG-іконки месенджерів мають круглу рамку з відступами —
+   показуємо лише центральну частину */
+.mm-btn .mm-ico{
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mm-btn .mm-ico img{
+  width: 46px;
+  height: 46px;
+  max-width: none;
+}
+
+/* ---------- шторка "Связаться" ---------- */
+.mm-sheet{
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100% - 60px);
+  margin: auto auto 0;
+  padding: 0;
+  border: none;
+  border-radius: 28px 28px 0 0;
+  background: var(--mm-bg);
+  overflow-y: auto;
+}
+
+.mm-sheet:not([open]){ display: none; }
+
+.mm-sheet[open]{
+  animation: mm-slide-up 0.35s ease;
+}
+
+.mm-sheet::backdrop{
+  background: rgba(31, 41, 55, 0.45);
+}
+
+@keyframes mm-slide-up{
+  from{ transform: translateY(100%); }
+  to{ transform: none; }
+}
+
+.mm-sheet__handle{
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--mm-teal-soft-hover);
+  cursor: pointer;
+}
+
+.mm-sheet__handle svg{
+  width: 34px;
+  height: 10px;
+}
+
+.mm-sheet__body{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 22px 30px;
+}
+
+.mm-sheet__divider{
+  height: 1px;
+  margin: 4px 0;
+  background: var(--mm-border);
+}
+
+html.mm-lock,
+html.mm-lock body{
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mm-menu[open],
+  .mm-sheet[open]{ animation: none; }
+}

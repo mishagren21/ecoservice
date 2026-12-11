@@ -389,17 +389,7 @@ color: #242424;
 
 
 @media (max-width: 1024px) {
-  header {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
 
-  header .nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 24px;
-  }
 
   .section-about-us {
     flex-direction: column;
@@ -486,24 +476,9 @@ color: #242424;
     margin-bottom: 40px;
   }
 
-  header .nav {
-    gap: 16px;
-    flex-wrap: wrap;
-  }
 
-  header .nav a {
-    font-size: 14px;
-  }
 
-  header .header-right {
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
 
-  header .phone {
-    display: none; 
-  }
 
   .section-about-us .bg-decor {
     width: 380px;
